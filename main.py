@@ -1,3 +1,4 @@
+import argparse
 import os
 
 from dotenv import load_dotenv
@@ -10,7 +11,13 @@ def main():
     if api_key is None:
         raise RuntimeError("No API key found")
 
-    prompt = "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+    parser = argparse.ArgumentParser(description="chatbot")
+    parser.add_argument("user_prompt", type=str, help="User Prompt")
+    args = parser.parse_args()
+
+    prompt = args.user_prompt
+
+    # prompt = "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
 
     client = genai.Client(api_key=api_key)
     request = client.models.generate_content(
