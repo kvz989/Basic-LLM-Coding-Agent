@@ -1,6 +1,8 @@
 import os
 import subprocess
 
+from google.genai import types
+
 
 def run_python_file(working_directory, file_path, args=None):
     working_directory_path_abs = os.path.abspath(working_directory)
@@ -41,3 +43,27 @@ def run_python_file(working_directory, file_path, args=None):
         return "Error: Subprocess Failed"
 
     return output
+
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="runs the specified python file",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "working_directory": types.Schema(
+                type=types.Type.STRING,
+                description="working directory",
+            ),
+            "file_path": types.Schema(
+                type=types.Type.STRING, description="relative path of python file"
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                description="list of arguments for python file",
+                items=types.Schema(type=types.Type.STRING),
+            ),
+        },
+        required=["file_path"],
+    ),
+)
