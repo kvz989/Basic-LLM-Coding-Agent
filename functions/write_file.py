@@ -1,15 +1,15 @@
 import os
-from pathlib import Path
 
 
 def write_file(working_directory, file_path, content):
-    working_directory_path_abs = Path(
-        os.path.abspath(os.path.normpath(working_directory))
+    working_directory_path_abs = os.path.abspath(working_directory)
+    file_path_abs = os.path.normpath(
+        os.path.join(working_directory_path_abs, file_path)
     )
-    file_path_abs = Path(os.path.join(working_directory_path_abs, Path(file_path)))
-    print(working_directory_path_abs)
-    print(file_path_abs)
-    if working_directory_path_abs not in file_path_abs.parents:
+    if (
+        os.path.commonpath([working_directory_path_abs, file_path_abs])
+        != working_directory_path_abs
+    ):
         return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
     if os.path.isdir(file_path_abs):
         return f'Error: Cannot write to "{file_path}" as it is a directory'
